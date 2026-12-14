@@ -133,8 +133,9 @@ describe('GET /news', () => {
       .expect(200)
       .expect(res => {
         expect(res.text).toContain('What&rsquo;s new')
-        const renderedPostSlugs = Array.from(res.text.matchAll(/<li class="news-list__item" id="([^"]+)"/g), match =>
-          match[1],
+        const renderedPostSlugs = Array.from(
+          res.text.matchAll(/<li class="news-list__item" id="([^"]+)"/g),
+          match => match[1],
         )
         const expectedPostSlugs = getBlogPosts()
           .slice(0, 8)
