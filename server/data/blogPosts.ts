@@ -17,50 +17,6 @@ export type BlogPost = {
 
 const blogPosts: BlogPost[] = [
   {
-    slug: 'new-contribution-guide-for-blogs',
-    title: 'New contribution guide for blogs on Reuse Library',
-    summary: 'The Reuse Library has launched a new guide for contributors on how to add a blog.',
-    expandedContent: `
-      <h3>How to add a blog</h3>
-      <p>The reuse team has developed an easier method for non-technical contributors, including content designers, to add blogs to the Reuse Library. The method uses free online tools, including AI.</p>
-
-      <h4>Use these steps to add a blog to Reuse Library</h4>
-      <ol>
-        <li>Write your article with a writing tool such as Microsoft Word.</li>
-        <li>Open the <a href="https://govspeak-preview.publishing.service.gov.uk/">Govspeak converter</a>.</li>
-        <li>Paste your article into the converter.</li>
-        <li>Preview the converted article.</li>
-        <li>Copy the converted Markdown.</li>
-        <li>Open your preferred AI tool, such as Microsoft Copilot.</li>
-        <li>Paste the recommended prompt.</li>
-        <li>Paste your article in Govspeak format.</li>
-        <li>Ask the AI tool to create a code snippet.</li>
-        <li>Open the <a href="https://github.com/ministryofjustice/gov-reuse/blob/main/server/data/blogPosts.ts">blogPosts.ts file</a> on GitHub.</li>
-        <li>Select Edit this file or the pencil icon.</li>
-        <li>Sign in if GitHub asks you to sign in.</li>
-        <li>Copy the code snippet.</li>
-        <li>Paste the snippet below <code>const blogPosts: BlogPost[] = [</code>.</li>
-        <li>Select Commit changes….</li>
-        <li>Enter a commit message, such as “Add new blog”.</li>
-        <li>Enter an extended commit message if needed.</li>
-        <li>Change the branch name if needed.</li>
-        <li>Select Propose changes.</li>
-        <li>Edit the pull request title and description. Explain the change and add useful information for the reviewer.</li>
-        <li>Select Create pull request.</li>
-        <li>Copy the pull request URL.</li>
-        <li>Share the URL in the #reuse-library-pr or #reuse-library Slack channels so maintainers can review and publish your blog.</li>
-      </ol>
-
-      <h4>AI prompt for generating your code snippet</h4>
-      <blockquote>
-        <p>Please create a code snippet for me to add a new blog to the reuse library which I can copy and paste into the file. The file I need to add the entry to is: https://github.com/ministryofjustice/gov-reuse/blob/main/server/data/blogPosts.ts. Here is the blog content:</p>
-      </blockquote>
-      <p>Remember to paste your blog in Govspeak after this prompt.</p>
-    `,
-    publishedDate: '2026-12-14',
-    publishedDateDisplay: '14 December 2026',
-  },
-  {
     slug: 'playbook-for-agentic-ai-in-local-government-added',
     title: 'A Playbook for Agentic AI in Local Government added',
     summary:
