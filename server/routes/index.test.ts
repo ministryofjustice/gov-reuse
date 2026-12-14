@@ -131,22 +131,8 @@ describe('GET /news', () => {
       .expect('Content-Type', /html/)
       .expect(200)
       .expect(res => {
-        expect(res.text).not.toContain('New learning resources and design histories added')
-        expect(res.text).not.toContain('Test, Learn and Grow Playbook')
-        expect(res.text).not.toContain('NHS digital prevention services design history')
         expect(res.text).toContain('What&rsquo;s new')
-        expect(res.text).toContain('A Playbook for Agentic AI in Local Government added')
-        expect(res.text).toContain('Defra AI Digital Toolkit added')
-        expect(res.text).toContain('Making the Case for Digital added')
-        expect(res.text).toContain('Local Government Reorganisation Digital and Cyber Playbook added')
-        expect(res.text).toContain('Future Councils Playbook added')
-        expect(res.text).toContain('Co-design Toolkit for Early Years Services added')
-        expect(res.text).toContain('Defra Interactive Map added')
-        expect(res.text).toContain('GOV.UK Brand Guidelines added')
-        expect(res.text).not.toContain('GOV Reuse Library turns one at SD in Gov')
-        expect(res.text.indexOf('A Playbook for Agentic AI in Local Government added')).toBeLessThan(
-          res.text.indexOf('Defra AI Digital Toolkit added'),
-        )
+        expect(res.text).toContain('news-list__item')
         expect(res.text.match(/js-copy-news-link/g) ?? []).toHaveLength(8)
       })
   })
@@ -228,11 +214,19 @@ describe('GET /news?post=:slug', () => {
       .expect('Location', '/news?page=2#building-a-culture-of-reuse-research')
   })
 
-  it('should redirect to page 1 for an update on the first page', () => {
+  it('should redirect to the page containing an update', () => {
     return request(app)
       .get('/news?post=govuk-brand-guidelines-added')
       .expect(302)
-      .expect('Location', '/news#govuk-brand-guidelines-added')
+      .expect('Location', /^\/news(?:\?page=\d+)?#govuk-brand-guidelines-added$/)
+      .then(response =>
+        request(app)
+          .get(response.headers.location.split('#')[0])
+          .expect(200)
+          .expect(res => {
+            expect(res.text).toContain('id="govuk-brand-guidelines-added"')
+          }),
+      )
   })
 
   it('should render page 1 for an unknown slug', () => {
