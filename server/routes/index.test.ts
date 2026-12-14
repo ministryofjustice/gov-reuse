@@ -1,6 +1,7 @@
 import type { Express } from 'express'
 import request from 'supertest'
 import { appWithAllRoutes, user } from './testutils/appSetup'
+import { getBlogPosts } from '../data/blogPosts'
 import InfoService from '../services/infoService'
 import SearchService from '../services/searchService'
 import {
@@ -132,8 +133,14 @@ describe('GET /news', () => {
       .expect(200)
       .expect(res => {
         expect(res.text).toContain('What&rsquo;s new')
-        expect(res.text).toContain('news-list__item')
-        expect(res.text.match(/js-copy-news-link/g) ?? []).toHaveLength(8)
+        const renderedPostSlugs = Array.from(res.text.matchAll(/<li class="news-list__item" id="([^"]+)"/g), match =>
+          match[1],
+        )
+        const expectedPostSlugs = getBlogPosts()
+          .slice(0, 8)
+          .map(post => post.slug)
+
+        expect(renderedPostSlugs).toEqual(expectedPostSlugs)
       })
   })
 
