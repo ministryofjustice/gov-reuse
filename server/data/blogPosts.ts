@@ -19,8 +19,7 @@ const blogPosts: BlogPost[] = [
   {
     slug: 'new-contribution-guide-for-blogs',
     title: 'New contribution guide for blogs on Reuse Library',
-    summary:
-      'The Reuse Library has launched a new guide for contributors on how to add a blog.',
+    summary: 'The Reuse Library has launched a new guide for contributors on how to add a blog.',
     expandedContent: `
       <h3>How to add a blog</h3>
       <p>The reuse team has developed an easier method for non-technical contributors, including content designers, to add blogs to the Reuse Library. The method uses free online tools, including AI.</p>
