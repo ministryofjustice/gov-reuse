@@ -9,6 +9,13 @@ Please raise any questions or queries there. Contributions welcome!
 
 Our security policy is located [at GitHub](https://github.com/ministryofjustice/gov-reuse/security/policy).
 
+## Contribute content
+
+You can suggest a blog post, news update or resource for the library.
+For a blog post or news update, please follow [this guide](/docs/new-contribution-guide-for-blogs.md).
+To use a different form or contact the team by email, go to the
+[contribute page](https://reuselibrary.service.justice.gov.uk/contribute).
+
 ## Dependencies
 
 ### REDIS
