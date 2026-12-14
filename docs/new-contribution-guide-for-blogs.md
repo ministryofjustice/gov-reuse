@@ -2,7 +2,7 @@
 
 The reuse team has worked to develop a new easier method for non-technical contributors.
 
-## Use these steps to add a blog to Reuse Library:
+## Use these steps to add a blog to Reuse Library
 
 1. Write your article with a writing tool such as Microsoft Word.
 2. Open the [Govspeak converter](https://govspeak-preview.publishing.service.gov.uk/).
@@ -30,6 +30,10 @@ The reuse team has worked to develop a new easier method for non-technical contr
 
 ### AI prompt for generating your code snippet
 
-“Please create a code snippet for me to add a new blog to the reuse library which I can copy and paste into the file. The file I need to add the entry to is: https://github.com/ministryofjustice/gov-reuse/blob/main/server/data/blogPosts.ts. Here is the blog content:”
+```text
+Please create a code snippet for me to add a new blog to the reuse library which I can copy and paste into the file.
+The file I need to add the entry to is: https://github.com/ministryofjustice/gov-reuse/blob/main/server/data/blogPosts.ts.
+Here is the blog content:
+```
 
 Remember to paste your blog in Govspeak after this prompt.
