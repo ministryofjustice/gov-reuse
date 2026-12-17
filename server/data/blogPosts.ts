@@ -17,6 +17,102 @@ export type BlogPost = {
 
 const blogPosts: BlogPost[] = [
   {
+    slug: 'growing-the-library-with-community-contributions',
+    title: 'Growing the GOV Reuse Library with contributions from across our government community',
+    summary:
+      'Every day we create brilliant tools, templates and resources that others in government could benefit from. How much more could we achieve if we shared more of what we create?',
+    previewContent: `
+      <p>With our new <a class="govuk-link" href="/?contentType=Community+resources"><strong>Community contributions</strong></a> section, we’re excited to be growing the library beyond resources formally published by departments and organisations.</p>
+      <p>We want our government community to shape and grow the library, so we can learn from each other, reduce duplication and build on existing work. As part of this, we’ve been exploring what individuals across government could share and what people would find useful to reuse.</p>
+    `,
+    expandedContent: `
+      <h3 class="govuk-heading-s">Our first community contributions</h3>
+      <p>We’re launching with 5 tools and resources created by people across our government community:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="https://raw.githubusercontent.com/ministryofjustice/prototype-kit-ai-context/main/ai-context.md"><strong>AI context for the GOV.UK Prototype Kit</strong></a>, from Ben Fraser: a resource to help AI tools generate prototype code that follows GOV.UK standards and patterns</li>
+        <li><a class="govuk-link" href="https://miro.com/miroverse/strengthsbased-discovery-canvas-ideate/"><strong>Strength-based Discovery Canvas</strong></a>, from Vedika Lall: a Miro canvas to help teams explore the brief, people’s strengths and existing support before starting discovery research</li>
+        <li><a class="govuk-link" href="https://liptrot.org/pattern-checker/"><strong>Pattern Checker</strong></a>, from Adam Liptrot: a Chrome extension that highlights potential accessibility issues when implementing GOV.UK, HMRC and DWP design patterns</li>
+        <li><a class="govuk-link" href="https://www.uk-x-gov-software-community.org.uk/xgov-opensource-repo-scraper/"><strong>X-Gov Open Source Repo Scraper</strong></a>, from Chris Nesbitt-Smith: a catalogue and leaderboard of public UK government open source repositories, with source code and setup instructions</li>
+        <li><a class="govuk-link" href="https://govbuy.run.cns.me/"><strong>Gov Buy</strong></a>, from Chris Nesbitt-Smith: a tool to help people understand how to buy products and services through UK public sector procurement arrangements</li>
+      </ul>
+      <p>A huge thank you to everyone who has shared their work so far.</p>
+      <h3 class="govuk-heading-s">Help us grow the library</h3>
+      <p>We’re keen to see what else our government community has been creating.</p>
+      <p>It doesn’t need to be formally published or made for reuse to help others. Something you’ve created to solve a problem in your own team could be exactly what someone elsewhere in government needs.</p>
+      <p>However big or small, if you’ve created something others could benefit from, we’d love you to <a class="govuk-link" href="/contribute">contribute it to the library</a>.</p>
+    `,
+    fileName: 'growing-the-library-with-community-contributions.md',
+    publishedDate: '2026-12-17',
+    publishedDateDisplay: '17 December 2026',
+  },
+  {
+    slug: 'how-we-developed-our-vision-mission-strategy-and-values',
+    title: 'How we developed the Reuse Library’s vision, mission, strategy and values',
+    summary:
+      'Since the GOV Reuse Library launched in September 2025, the working group and the library have grown in size and scope. As a team, we understood the user needs we were meeting, but we needed to agree where we wanted to go next.',
+    previewContent: `
+      <p>Without a shared direction, a growing team can lack focus. We risked taking on work that did not move us towards our goals and finding it harder to prioritise or explain to others why the library is important.</p>
+      <p>We set up an hour-long workshop to help us agree that direction.</p>
+    `,
+    expandedContent: `
+      <h3 class="govuk-heading-m">Why we agreed a vision, mission, strategy and values</h3>
+      <p>Agreeing a vision, mission, strategy and values gives us:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>a clear goal to work towards</li>
+        <li>a way to make decisions, by checking if new work fits our vision</li>
+        <li>a unifying purpose</li>
+        <li>a clear story for stakeholders and senior leaders, so it’s easier to get their support</li>
+      </ul>
+      <p>On 1 October, the team met online to do this. We used a vision, mission, strategy and values (VMSV) pyramid to structure the session. Working through it as a team meant everyone had a say in where we are heading.</p>
+      <p>For each layer, we added ideas to a shared board, grouped them into themes and then agreed a statement together.</p>
+      <p>See our <a class="govuk-link" href="/about/vision-and-mission">vision and mission, values, strategy and roadmap</a>.</p>
+      <p>Here’s how we got there.</p>
+
+      <h3 class="govuk-heading-m">Our vision</h3>
+      <p>We started by asking what change we want to make. Four themes emerged:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>collaboration across government, so people feel part of one community</li>
+        <li>confidence and visibility, so people can see what’s already been made and how others have used it</li>
+        <li>designing services more efficiently, by reducing duplication and reusing existing work</li>
+        <li>better services for users through wider sharing and more consistency across departments</li>
+      </ul>
+      <p>We agreed that it’s fine for our vision to overlap with those of other organisations, such as the Government Digital Service (GDS). We’re working towards the same goal of simple, accessible services designed around users’ needs.</p>
+      <p><a class="govuk-link" href="/about/vision-and-mission">See our vision and mission</a></p>
+
+      <h3 class="govuk-heading-m">Our mission</h3>
+      <p>Next, we looked at what we do regularly to move towards that vision. We grouped the ideas into 4 themes, which became the 4 things we do to achieve our mission.</p>
+      <p>We also agreed that the library is for anyone working on UK government services. That includes designers, researchers, policy designers and developers in central and local government. We need to do more research with local government to understand their needs better.</p>
+
+      <h3 class="govuk-heading-m">Our strategy</h3>
+      <p>Then we looked at how we could achieve our mission. Ideas included giving demos of the library and getting support from senior leaders.</p>
+      <p>We grouped these into 3 strands of work, which became our strategy.</p>
+      <p><a class="govuk-link" href="/about/strategy-and-roadmap">See our strategy and roadmap</a></p>
+
+      <h3 class="govuk-heading-m">Our values</h3>
+      <p>Finally, we talked about the character of our team and how we want to work. We want to support the people who work with us to grow, and make sure the library is welcoming to people at the start of their careers.</p>
+      <p><a class="govuk-link" href="/about/values">See our shared values</a></p>
+
+      <h3 class="govuk-heading-m">What happens next</h3>
+      <p>We’re now using our vision, mission, strategy and values (VMSV) to shape our roadmap and decide what to prioritise.</p>
+      <p>Our next steps are to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>agree how we will measure the library’s impact</li>
+        <li>find more ways to share the library, like demos and community calls</li>
+        <li>make it easier for people to contribute</li>
+        <li>do more research with local government to understand their needs</li>
+      </ul>
+      <p>We’ll review our VMSV regularly to make sure it still reflects what we’re learning.</p>
+      <p>If you work on government services and want to get involved, find out:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="/contribute">how to contribute</a></li>
+        <li><a class="govuk-link" href="https://app.slack.com/client/E01066BNN9G/C0CF90RTYN4">contact the team</a></li>
+        <li><a class="govuk-link" href="https://app.slack.com/client/E01066BNN9G/C08QV1W374H">join our community</a></li>
+      </ul>
+    `,
+    publishedDate: '2026-12-17',
+    publishedDateDisplay: '17 December 2026',
+  },
+  {
     slug: 'playbook-for-agentic-ai-in-local-government-added',
     title: 'A Playbook for Agentic AI in Local Government added',
     summary:

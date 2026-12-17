@@ -69,7 +69,6 @@ describe('InfoApiClient', () => {
 
     expect(aiResources.map(resource => resource.title)).toEqual([
       'A Playbook for Agentic AI in Local Government',
-      'AI context for the GOV.UK Prototype Kit',
       'AI Knowledge Hub',
       'AI Playbook for the UK Government',
       'Artificial intelligence resources for the public sector',

@@ -14,6 +14,9 @@ You can suggest resources from UK government departments, public bodies and loca
 * service design or user research best practice
 * other reusable resources that could help teams across government
 
+You can also share tools, templates and resources you’ve created yourself. If they’re useful to teams across government, we’d love to hear about them.
+These appear in our [Community contributions](/?contentType=Community+resources) section, with your name as the contributor.
+
 You can also tell us about:
 
 * broken links
@@ -22,7 +25,7 @@ You can also tell us about:
 * listings that have moved
 * resources that should be removed
 
-We focus on resources published by UK government organisations.
+We focus on resources from UK government organisations, and tools, templates and resources created by people working in government.
 
 We do not include:
 

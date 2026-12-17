@@ -94,6 +94,22 @@ describe('GET /', () => {
         expect(res.text).toContain('New')
       })
   })
+
+  it('should render community contributions with the contributor name', () => {
+    infoService.getCommunityResources.mockResolvedValue([
+      { ...info, title: 'Community prototype kit', author: 'Alex Example', contentType: 'Community resources' },
+    ])
+
+    return request(app)
+      .get('/')
+      .expect(200)
+      .expect(res => {
+        expect(res.text).toContain('Community contributions')
+        expect(res.text).toContain('Community prototype kit')
+        expect(res.text).toContain('Contributor: <span>Alex Example</span>')
+        expect(res.text.indexOf('Community contributions')).toBeGreaterThan(res.text.indexOf('Style guides'))
+      })
+  })
 })
 
 describe('GET /research-on-reuse', () => {
@@ -135,15 +151,24 @@ describe('GET /news', () => {
         expect(res.text).not.toContain('Test, Learn and Grow Playbook')
         expect(res.text).not.toContain('NHS digital prevention services design history')
         expect(res.text).toContain('What&rsquo;s new')
+        expect(res.text).toContain(
+          'Growing the GOV Reuse Library with contributions from across our government community',
+        )
         expect(res.text).toContain('A Playbook for Agentic AI in Local Government added')
         expect(res.text).toContain('Defra AI Digital Toolkit added')
         expect(res.text).toContain('Making the Case for Digital added')
         expect(res.text).toContain('Local Government Reorganisation Digital and Cyber Playbook added')
         expect(res.text).toContain('Future Councils Playbook added')
         expect(res.text).toContain('Co-design Toolkit for Early Years Services added')
-        expect(res.text).toContain('Defra Interactive Map added')
-        expect(res.text).toContain('GOV.UK Brand Guidelines added')
+        expect(res.text).not.toContain('Defra Interactive Map added')
+        expect(res.text).not.toContain('GOV.UK Brand Guidelines added')
         expect(res.text).not.toContain('GOV Reuse Library turns one at SD in Gov')
+        expect(res.text.indexOf('Growing the GOV Reuse Library with contributions')).toBeLessThan(
+          res.text.indexOf('How we developed the Reuse Library’s vision, mission, strategy and values'),
+        )
+        expect(
+          res.text.indexOf('How we developed the Reuse Library’s vision, mission, strategy and values'),
+        ).toBeLessThan(res.text.indexOf('A Playbook for Agentic AI in Local Government added'))
         expect(res.text.indexOf('A Playbook for Agentic AI in Local Government added')).toBeLessThan(
           res.text.indexOf('Defra AI Digital Toolkit added'),
         )
@@ -230,9 +255,9 @@ describe('GET /news?post=:slug', () => {
 
   it('should redirect to page 1 for an update on the first page', () => {
     return request(app)
-      .get('/news?post=govuk-brand-guidelines-added')
+      .get('/news?post=co-design-toolkit-for-early-years-services-added')
       .expect(302)
-      .expect('Location', '/news#govuk-brand-guidelines-added')
+      .expect('Location', '/news#co-design-toolkit-for-early-years-services-added')
   })
 
   it('should render page 1 for an unknown slug', () => {
@@ -241,6 +266,18 @@ describe('GET /news?post=:slug', () => {
 })
 
 describe('GET /news/:slug', () => {
+  it('should render the community contributions post with links to the library sections', () => {
+    return request(app)
+      .get('/news/growing-the-library-with-community-contributions')
+      .expect(200)
+      .expect(res => {
+        expect(res.text).toContain('Our first community contributions')
+        expect(res.text).toContain('href="/?contentType=Community+resources"')
+        expect(res.text).toContain('href="/contribute"')
+        expect(res.text).toContain('href="https://govbuy.run.cns.me/"')
+      })
+  })
+
   it('should return 404 for unknown post slugs', () => {
     return request(app).get('/news/does-not-exist').expect(404)
   })

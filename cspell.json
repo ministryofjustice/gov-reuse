@@ -24,7 +24,11 @@
     "rgovspeak",
     "govspeak",
     "gtag",
-    "agentic"
+    "agentic",
+    "Vedika",
+    "Lall",
+    "Nesbitt",
+    "VMSV"
   ],
   "dictionaries": ["en-gb", "companies", "softwareTerms", "misc", "lorem-ipsum", "typescript", "node", "bash", "npm"],
   "languageSettings": [

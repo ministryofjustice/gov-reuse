@@ -9,7 +9,7 @@ const contentData = {
           url: 'https://design.bristol.gov.uk/',
           department: 'Local Government',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'DfE Design System',
@@ -25,7 +25,7 @@ const contentData = {
           url: 'https://design-system.dwp.gov.uk/',
           department: 'Department for Work and Pensions',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'GOV.UK Design System',
@@ -33,7 +33,7 @@ const contentData = {
           url: 'https://design-system.service.gov.uk/',
           department: 'GOV.UK',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'GOV.UK Design System community resources and tools',
@@ -49,7 +49,7 @@ const contentData = {
           url: 'https://design-guide.publishing.service.gov.uk/',
           department: 'GOV.UK',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'HMRC patterns for services',
@@ -57,7 +57,7 @@ const contentData = {
           url: 'https://design.tax.service.gov.uk/hmrc-design-patterns/',
           department: "His Majesty's Revenue and Customs",
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'Home Office Design System',
@@ -65,7 +65,7 @@ const contentData = {
           url: 'https://design.homeoffice.gov.uk/design-system/',
           department: 'Home Office',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'HM Land Registry Design System',
@@ -74,7 +74,7 @@ const contentData = {
           url: 'https://hmlr-design-system.herokuapp.com/',
           department: 'HM Land Registry',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'MOJ Design System',
@@ -82,7 +82,7 @@ const contentData = {
           url: 'https://design-patterns.service.justice.gov.uk/',
           department: 'Ministry of Justice',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'NHS Design System',
@@ -91,7 +91,7 @@ const contentData = {
           url: 'https://service-manual.nhs.uk/design-system',
           department: 'NHS',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
 
         {
@@ -100,7 +100,7 @@ const contentData = {
           url: 'https://service-manual.ons.gov.uk/design-system/',
           department: 'Office for National Statistics',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'Scottish Government Design System',
@@ -108,7 +108,7 @@ const contentData = {
           url: 'https://designsystem.gov.scot/',
           department: 'Scottish Government',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'The National Archives Design System',
@@ -116,7 +116,7 @@ const contentData = {
           url: 'https://design-system.nationalarchives.gov.uk/',
           department: 'The National Archives',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
         {
           title: 'Transport for West Midlands Design System',
@@ -124,7 +124,7 @@ const contentData = {
           url: 'https://designsystem.tfwm.org.uk/',
           department: 'Local Government',
           contentType: 'Design systems',
-          profession: 'Interaction designer, Content designer, Service designer',
+          profession: 'Interaction designer, Content designer, Service designer, Developer',
         },
       ],
     },
@@ -138,7 +138,7 @@ const contentData = {
           url: 'https://design-histories.education.gov.uk/',
           department: 'Department for Education',
           contentType: 'Design histories',
-          profession: 'Interaction designer, Service designer, User researcher',
+          profession: 'All professions',
         },
         {
           title: 'Ofqual design histories',
@@ -146,7 +146,7 @@ const contentData = {
           url: 'https://design-histories.ofqual.gov.uk/',
           department: 'Ofqual',
           contentType: 'Design histories',
-          profession: 'Interaction designer, Service designer, User researcher',
+          profession: 'All professions',
         },
         {
           title: 'GOV.UK design history template',
@@ -155,7 +155,7 @@ const contentData = {
           url: 'https://govuk-design-history.x-govuk.org/get-started/',
           department: 'GOV.UK',
           contentType: 'Design histories',
-          profession: 'Interaction designer, Service designer, User researcher',
+          profession: 'All professions',
         },
         {
           title: 'NHS App design history',
@@ -163,7 +163,7 @@ const contentData = {
           url: 'https://design-history.nhsapp.service.nhs.uk/',
           department: 'NHS',
           contentType: 'Design histories',
-          profession: 'Interaction designer, Service designer, User researcher',
+          profession: 'All professions',
         },
         {
           title: 'NHS digital prevention services design history',
@@ -172,7 +172,7 @@ const contentData = {
           url: 'https://design-history.prevention-services.nhs.uk/',
           department: 'NHS',
           contentType: 'Design histories',
-          profession: 'Interaction designer, Service designer, User researcher',
+          profession: 'All professions',
         },
       ],
     },
@@ -250,7 +250,7 @@ const contentData = {
           url: 'https://www.ncsc.gov.uk/collection/risk-management',
           department: 'National Cyber Security Centre',
           contentType: 'Manuals',
-          profession: 'All professions',
+          profession: 'Developer, Architect, Delivery manager, Product manager',
         },
         {
           title: 'Defence Service Manual',
@@ -340,7 +340,7 @@ const contentData = {
           url: 'https://technical-guidance.service.justice.gov.uk/',
           department: 'Ministry of Justice',
           contentType: 'Manuals',
-          profession: 'Developer',
+          profession: 'Developer, Architect',
         },
         {
           title: 'MOJ user research handbook',
@@ -405,7 +405,7 @@ const contentData = {
           url: 'https://www.gov.uk/government/publications/orange-book',
           department: 'GOV.UK',
           contentType: 'Manuals',
-          profession: 'All professions',
+          profession: 'Delivery manager, Product manager, Architect',
         },
         {
           title: 'The Teal Book',
@@ -413,7 +413,7 @@ const contentData = {
           url: 'https://projectdelivery.gov.uk/teal-book/home/',
           department: 'GOV.UK',
           contentType: 'Manuals',
-          profession: 'All professions',
+          profession: 'Delivery manager, Product manager',
         },
         {
           title: 'UK GDPR guidance and resources',
@@ -497,14 +497,6 @@ const contentData = {
           profession: 'All professions',
         },
         {
-          title: 'AI context for the GOV.UK Prototype Kit',
-          description: 'Context file for generating accessible, GOV.UK-compliant prototype code with AI tools',
-          url: 'https://raw.githubusercontent.com/ministryofjustice/prototype-kit-ai-context/main/ai-context.md',
-          department: 'Ministry of Justice',
-          contentType: 'AI',
-          profession: 'Interaction designer',
-        },
-        {
           title: 'MOJ AI and Data Science Ethics Framework',
           description: 'Tools and guidance to foster responsible ecosystems for data-driven technologies',
           url: 'https://www.gov.uk/government/publications/ministry-of-justice-ai-and-data-science-ethics-framework',
@@ -537,13 +529,50 @@ const contentData = {
       title: 'Community resources',
       items: [
         {
-          title: 'Principles of prototyping',
+          title: 'AI context for the GOV.UK Prototype Kit',
           description:
-            'Nine community-developed principles to help teams plan prototypes, test assumptions and reduce delivery risk',
-          url: 'https://designnotes.blog.gov.uk/2026/09/29/what-are-the-principles-of-prototyping/',
-          department: 'GOV.UK',
+            'A file of instructions you give an AI tool so it creates accessible prototype code that follows GOV.UK standards and patterns',
+          url: 'https://raw.githubusercontent.com/ministryofjustice/prototype-kit-ai-context/main/ai-context.md',
+          author: 'Ben Fraser',
           contentType: 'Community resources',
-          profession: 'Interaction designer, Service designer, User researcher, Product manager',
+          profession: 'Interaction designer, Content designer, Service designer',
+        },
+        {
+          title: 'Strength-based Discovery Canvas',
+          description:
+            'A Miro canvas to help teams map the brief, people’s strengths and existing support before starting discovery research',
+          url: 'https://miro.com/miroverse/strengthsbased-discovery-canvas-ideate/',
+          author: 'Vedika Lall',
+          contentType: 'Community resources',
+          profession:
+            'Content designer, User researcher, Delivery manager, Interaction designer, Product manager, Service designer',
+        },
+        {
+          title: 'Pattern Checker',
+          description:
+            'A Chrome extension that highlights possible accessibility issues when implementing GOV.UK, HMRC and DWP design patterns',
+          url: 'https://liptrot.org/pattern-checker/',
+          author: 'Adam Liptrot',
+          contentType: 'Community resources',
+          profession: 'Developer',
+        },
+        {
+          title: 'X-Gov Open Source Repo Scraper',
+          description:
+            'A catalogue and leaderboard of public UK government open source repositories, with source code and setup instructions',
+          url: 'https://www.uk-x-gov-software-community.org.uk/xgov-opensource-repo-scraper/',
+          author: 'Chris Nesbitt-Smith',
+          contentType: 'Community resources',
+          profession: 'Developer, Architect',
+        },
+        {
+          title: 'Gov Buy',
+          description:
+            'A tool for understanding how organisations can buy products and services through UK public-sector procurement arrangements',
+          url: 'https://govbuy.run.cns.me/',
+          author: 'Chris Nesbitt-Smith',
+          contentType: 'Community resources',
+          profession: 'Delivery manager, Product manager',
         },
       ],
     },
@@ -574,7 +603,7 @@ const contentData = {
           url: 'https://www.notifications.service.gov.uk/',
           department: 'GOV.UK',
           contentType: 'Products',
-          profession: 'Developer',
+          profession: 'Developer, Content designer',
         },
         {
           title: 'GOV.UK One Login',
@@ -655,7 +684,7 @@ const contentData = {
           url: 'https://design-patterns.service.justice.gov.uk/service-patterns/appointment/',
           department: 'Ministry of Justice',
           contentType: 'Service patterns',
-          profession: 'Service designer',
+          profession: 'Service designer, Interaction designer',
         },
         {
           title: "'Apply' service pattern proof of concept",
@@ -663,7 +692,7 @@ const contentData = {
           url: 'https://design-patterns.service.justice.gov.uk/service-patterns/apply/',
           department: 'Ministry of Justice',
           contentType: 'Service patterns',
-          profession: 'Service designer',
+          profession: 'Service designer, Interaction designer',
         },
         {
           title: 'Developing service patterns',
@@ -671,7 +700,7 @@ const contentData = {
           url: 'https://services.blog.gov.uk/2025/03/19/developing-service-patterns-reusable-designs-for-building-government-services/',
           department: 'GOV.UK',
           contentType: 'Service patterns',
-          profession: 'Service designer',
+          profession: 'Service designer, Interaction designer',
         },
       ],
     },
@@ -703,7 +732,7 @@ const contentData = {
           url: 'https://cloud-optimisation-and-accountability.justice.gov.uk/',
           department: 'Ministry of Justice',
           contentType: 'Standards',
-          profession: 'Developer',
+          profession: 'Developer, Architect',
         },
         {
           title: 'DfE standards',
@@ -746,7 +775,7 @@ const contentData = {
           url: 'https://www.security.gov.uk/policy-and-guidance/the-cyber-security-standard/',
           department: 'GOV.UK',
           contentType: 'Standards',
-          profession: 'Developer',
+          profession: 'Developer, Architect, Delivery manager',
         },
         {
           title: 'URL standards for GOV.UK',
@@ -754,7 +783,7 @@ const contentData = {
           url: 'https://www.gov.uk/guidance/content-design/url-standards-for-gov-uk',
           department: 'GOV.UK',
           contentType: 'Standards',
-          profession: 'Content designer',
+          profession: 'Content designer, Developer',
         },
       ],
     },
@@ -809,7 +838,7 @@ const contentData = {
           url: 'https://www.gov.uk/guidance/style-guide/technical-content-a-to-z',
           department: 'GOV.UK',
           contentType: 'Style guides',
-          profession: 'Developer',
+          profession: 'Developer, Content designer',
         },
         {
           title: 'HMRC content style guide',
@@ -915,6 +944,7 @@ const contentData = {
     contentTypes: [
       'All types',
       'AI',
+      'Community resources',
       'Design systems',
       'Design histories',
       'Manuals',

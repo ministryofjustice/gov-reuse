@@ -24,6 +24,7 @@ export default class HomeController extends BaseController {
       manuals: await this.infoService.getManuals(filters),
       designHistories: await this.infoService.getDesignHistories(filters),
       aiResources: await this.infoService.getAiResources(filters),
+      communityResources: await this.infoService.getCommunityResources(filters),
       products: await this.infoService.getProducts(filters),
       servicePatterns: await this.infoService.getServicePatterns(filters),
       standards: await this.infoService.getStandards(filters),
