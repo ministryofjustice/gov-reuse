@@ -193,4 +193,30 @@
 </section>
 {% endif %}
 
+{% if props.communityResources | length %}
+<section>
+  <h2 class="govuk-heading-l">Community contributions</h2>
+  <p class="govuk-body">
+    Resources created and shared by individuals across government, rather than published by a department or organisation.
+    Check they suit your needs before you use them.
+    You can also <a class="govuk-link" href="/contribute">contribute a resource</a> of your own.
+  </p>
+  <ul class="govuk-grid-row card-group">
+    {% for item in props.communityResources %}
+      <li class="govuk-grid-column-one-third card-group__item">
+        {{ card({
+          title: item.title,
+          description: item.description,
+          url: item.url,
+          author: item.author,
+          showDepartment: not item.author,
+          department: item.department,
+          tags: item.tags
+        }) }}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% endblock %}

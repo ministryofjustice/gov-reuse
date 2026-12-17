@@ -14,6 +14,7 @@ type InfoItem = {
   title: string
   description: string
   url: string
+  author?: string
   department?: string
   contentType: string
   profession: string

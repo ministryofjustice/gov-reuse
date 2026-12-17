@@ -14,31 +14,39 @@ const REQUEST_TIMEOUT_MS = Number(process.env.SEARCH_INDEX_TIMEOUT_MS || 8000)
 
 const readContentData = () => fs.readFileSync(contentDataPath, 'utf8')
 
-const parseCatalogueItems = function parseCatalogueItems(source) {
-  const itemRegex = new RegExp(
-    [
-      "\\{[\\s\\S]*?title:\\s*'([^']*)'",
-      "[\\s\\S]*?description:\\s*'([\\s\\S]*?)'",
-      "[\\s\\S]*?url:\\s*'([^']*)'",
-      "[\\s\\S]*?department:\\s*'([^']*)'",
-      "[\\s\\S]*?contentType:\\s*'([^']*)'",
-      "[\\s\\S]*?profession:\\s*'([^']*)'",
-      '[\\s\\S]*?\\}',
-    ].join(''),
-    'g',
+const readStringField = (block, field) => {
+  const fieldRegex = new RegExp(
+    `(?:^|[\\s,{])${field}:\\s*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)"|\`((?:[^\`\\\\]|\\\\.)*)\`)`,
   )
+  const match = fieldRegex.exec(block)
+  if (!match) {
+    return undefined
+  }
+  const value = match.slice(1).find(candidate => candidate !== undefined)
+  return value.replace(/\\(['"`\\])/g, '$1')
+}
+
+// Parse each innermost `{ ... }` block on its own so an item missing a field cannot match across neighbouring items.
+const parseCatalogueItems = function parseCatalogueItems(source) {
   const items = []
-  let match = itemRegex.exec(source)
-  while (match) {
-    items.push({
-      title: match[1].trim(),
-      description: match[2].replace(/\s+/g, ' ').trim(),
-      url: match[3].trim(),
-      department: match[4].trim(),
-      contentType: match[5].trim(),
-      profession: match[6].trim(),
-    })
-    match = itemRegex.exec(source)
+  for (const [block] of source.matchAll(/\{[^{}]*\}/g)) {
+    const title = readStringField(block, 'title')
+    const description = readStringField(block, 'description')
+    const url = readStringField(block, 'url')
+    const contentType = readStringField(block, 'contentType')
+    const profession = readStringField(block, 'profession')
+
+    if (title && description && url && contentType && profession) {
+      items.push({
+        title: title.trim(),
+        description: description.replace(/\s+/g, ' ').trim(),
+        url: url.trim(),
+        department: (readStringField(block, 'department') || '').trim(),
+        author: (readStringField(block, 'author') || '').trim(),
+        contentType: contentType.trim(),
+        profession: profession.trim(),
+      })
+    }
   }
   return items
 }
@@ -403,6 +411,7 @@ const main = async () => {
     description: entry.description,
     url: entry.url,
     department: entry.department,
+    author: entry.author,
     contentType: entry.contentType,
     profession: entry.profession,
     externalTitle: entry.externalTitle,
@@ -426,11 +435,15 @@ const main = async () => {
   console.log(`[search-index] Success: ${successCount}, Failed: ${failedCount}`)
 }
 
-main().catch(error => {
-  console.warn(`[search-index] Failed to build index: ${error.message}`)
-  if (!fs.existsSync(outputPath)) {
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true })
-    fs.writeFileSync(outputPath, '[]\n', 'utf8')
-  }
-  process.exit(0)
-})
+if (require.main === module) {
+  main().catch(error => {
+    console.warn(`[search-index] Failed to build index: ${error.message}`)
+    if (!fs.existsSync(outputPath)) {
+      fs.mkdirSync(path.dirname(outputPath), { recursive: true })
+      fs.writeFileSync(outputPath, '[]\n', 'utf8')
+    }
+    process.exit(0)
+  })
+}
+
+module.exports = { parseCatalogueItems }

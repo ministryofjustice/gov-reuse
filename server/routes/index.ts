@@ -72,14 +72,16 @@ export default function routes({ infoService, auditService }: Services): Router 
 
     const items = posts
       .map(post => {
-        const postUrl = post.fileName ? `${baseUrl}/news/${post.slug}` : `${baseUrl}/news#${post.slug}`
+        // The GUID keeps its original form so readers don't treat already-published updates as new.
+        const guid = post.fileName ? `${baseUrl}/news/${post.slug}` : `${baseUrl}/news#${post.slug}`
+        const postUrl = post.fileName ? guid : `${baseUrl}/news?post=${encodeURIComponent(post.slug)}`
         const publishedDate = new Date(`${post.publishedDate}T00:00:00Z`).toUTCString()
 
         return `
           <item>
             <title>${escapeXml(post.title)}</title>
             <link>${postUrl}</link>
-            <guid isPermaLink="true">${postUrl}</guid>
+            <guid isPermaLink="true">${guid}</guid>
             <description>${escapeXml([post.summary, post.summaryContinuation].filter(Boolean).join(' '))}</description>
             <pubDate>${publishedDate}</pubDate>
           </item>
@@ -129,8 +131,6 @@ export default function routes({ infoService, auditService }: Services): Router 
   router.markdown('/about/strategy-and-roadmap', 'about/strategy-and-roadmap', { sideNavigation: aboutNavigation })
 
   router.markdown('/about/values', 'about/values', { sideNavigation: aboutNavigation })
-
-  router.markdown('/research-on-reuse', 'research-on-reuse')
 
   router.markdown('/research-on-reuse', 'research-on-reuse')
 

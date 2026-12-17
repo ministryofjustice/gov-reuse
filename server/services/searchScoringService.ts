@@ -11,7 +11,8 @@ export type CatalogueRecord = {
   title: string
   description: string
   url: string
-  department: string
+  department?: string
+  author?: string
   contentType: string
   profession: string
   tags?: string[]
@@ -115,6 +116,7 @@ export default class SearchScoringService {
       record.title,
       record.description,
       record.department,
+      record.author,
       record.contentType,
       record.profession,
       ...(record.tags || []),

@@ -38,9 +38,13 @@
       {% endif %}
     {% endif %}
 
+    {% if params.author | length %}
+      <p>Contributor: <span>{{ params.author }}</span></p>
+    {% endif %}
+
     {% if params.showDepartment %}
       {% if params.department | length %}
-        <p>Source: <span>{{ params.department }}</span></p>
+        <p>Contributor: <span>{{ params.department }}</span></p>
       {% endif %}
     {% endif %}
   </footer>
