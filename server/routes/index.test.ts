@@ -276,6 +276,44 @@ describe('GET /news/:slug', () => {
   })
 })
 
+describe('GET /search-suggest', () => {
+  it('should include community resources that have a contributor but no department', () => {
+    const emptyCatalogueMethods = [
+      infoService.getDesignSystems,
+      infoService.getManuals,
+      infoService.getDesignHistories,
+      infoService.getProducts,
+      infoService.getServicePatterns,
+      infoService.getStandards,
+      infoService.getStyleGuides,
+    ]
+    emptyCatalogueMethods.forEach(method => method.mockResolvedValue([]))
+    infoService.getCommunityResources.mockResolvedValue([
+      {
+        title: 'Community prototype kit',
+        description: 'A kit for building prototypes',
+        url: 'https://example.com/prototype-kit',
+        author: 'Alex Example',
+        contentType: 'Community resources',
+        profession: 'All professions',
+      },
+    ])
+
+    return request(app)
+      .get('/search-suggest?searchQuery=prototype')
+      .expect(200)
+      .expect(res => {
+        expect(res.body.results).toEqual([
+          expect.objectContaining({
+            title: 'Community prototype kit',
+            url: 'https://example.com/prototype-kit',
+            parent: 'Alex Example',
+          }),
+        ])
+      })
+  })
+})
+
 describe('GET /news/rss.xml', () => {
   it('should include the new resource updates with working news-page links', () => {
     return request(app)
@@ -287,15 +325,16 @@ describe('GET /news/rss.xml', () => {
         expect(res.text).toContain('<title>GOV.UK Design System community resources and tools added</title>')
         expect(res.text).toContain('<title>AI Knowledge Hub added</title>')
         expect(res.text).toContain('<title>Defra Interactive Map added</title>')
-        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news#govuk-brand-guidelines-added')
+        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news?post=govuk-brand-guidelines-added')
         expect(res.text).toContain('<title>Artificial intelligence resources for the public sector added</title>')
         expect(res.text).toContain(
-          'https://reuselibrary.service.justice.gov.uk/news#govuk-design-system-community-resources-added',
+          'https://reuselibrary.service.justice.gov.uk/news?post=govuk-design-system-community-resources-added',
         )
-        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news#ai-knowledge-hub-added')
+        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news?post=ai-knowledge-hub-added')
         expect(res.text).toContain(
-          'https://reuselibrary.service.justice.gov.uk/news#artificial-intelligence-public-sector-resources-added',
+          'https://reuselibrary.service.justice.gov.uk/news?post=artificial-intelligence-public-sector-resources-added',
         )
+        expect(res.text).not.toContain('/news#')
         expect(res.text.indexOf('<title>GOV Reuse Library turns one at SD in Gov</title>')).toBeLessThan(
           res.text.indexOf('<title>GOV.UK Design System community resources and tools added</title>'),
         )

@@ -24,7 +24,8 @@ type CatalogueRecord = {
   title: string
   description: string
   url: string
-  department: string
+  department?: string
+  author?: string
   contentType: string
   profession: string
   tags?: string[]
@@ -114,7 +115,7 @@ export default class SearchController extends BaseController {
       title: record.title,
       url: record.url,
       description: snippet,
-      parent: record.department,
+      parent: record.department || record.author || '',
       accessibility: '',
       created_at: '',
       updated_at: '',
@@ -226,7 +227,7 @@ export default class SearchController extends BaseController {
     for (const result of scored) {
       const urlKey = this.getUrlKey(result.item.url)
       const domain = this.getDomain(result.item.url)
-      const department = result.item.department.toLowerCase()
+      const department = (result.item.department || result.item.author || '').toLowerCase()
       const titleKey = this.getTitleKey(result.item.title)
 
       const isUniqueUrl = !seenUrlKeys.has(urlKey)
@@ -373,6 +374,7 @@ export default class SearchController extends BaseController {
       ...(await this.infoService.getDesignSystems(allFilters)),
       ...(await this.infoService.getManuals(allFilters)),
       ...(await this.infoService.getDesignHistories(allFilters)),
+      ...(await this.infoService.getCommunityResources(allFilters)),
       ...(await this.infoService.getProducts(allFilters)),
       ...(await this.infoService.getServicePatterns(allFilters)),
       ...(await this.infoService.getStandards(allFilters)),
