@@ -574,6 +574,15 @@ const contentData = {
           contentType: 'Community resources',
           profession: 'Delivery manager, Product manager',
         },
+        {
+          title: 'Principles of prototyping',
+          description:
+            'Nine community-developed principles to help teams plan prototypes, test assumptions and reduce delivery risk',
+          url: 'https://designnotes.blog.gov.uk/2026/09/29/what-are-the-principles-of-prototyping/',
+          department: 'GOV.UK',
+          contentType: 'Community resources',
+          profession: 'Interaction designer, Service designer, User researcher, Product manager',
+        },
       ],
     },
 
