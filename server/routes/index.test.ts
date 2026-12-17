@@ -325,16 +325,37 @@ describe('GET /news/rss.xml', () => {
         expect(res.text).toContain('<title>GOV.UK Design System community resources and tools added</title>')
         expect(res.text).toContain('<title>AI Knowledge Hub added</title>')
         expect(res.text).toContain('<title>Defra Interactive Map added</title>')
-        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news?post=govuk-brand-guidelines-added')
+        expect(res.text).toContain(
+          '<title>Growing the GOV Reuse Library with contributions from across our government community</title>',
+        )
+        expect(res.text).toContain(
+          '<link>https://reuselibrary.service.justice.gov.uk/news/growing-the-library-with-community-contributions</link>',
+        )
+        expect(res.text).toContain(
+          '<title>How we developed the Reuse Library’s vision, mission, strategy and values</title>',
+        )
+        expect(res.text).toContain(
+          '<link>https://reuselibrary.service.justice.gov.uk/news?post=how-we-developed-our-vision-mission-strategy-and-values</link>',
+        )
+        expect(res.text).toContain(
+          '<link>https://reuselibrary.service.justice.gov.uk/news?post=govuk-brand-guidelines-added</link>',
+        )
         expect(res.text).toContain('<title>Artificial intelligence resources for the public sector added</title>')
         expect(res.text).toContain(
-          'https://reuselibrary.service.justice.gov.uk/news?post=govuk-design-system-community-resources-added',
+          '<link>https://reuselibrary.service.justice.gov.uk/news?post=govuk-design-system-community-resources-added</link>',
         )
-        expect(res.text).toContain('https://reuselibrary.service.justice.gov.uk/news?post=ai-knowledge-hub-added')
         expect(res.text).toContain(
-          'https://reuselibrary.service.justice.gov.uk/news?post=artificial-intelligence-public-sector-resources-added',
+          '<link>https://reuselibrary.service.justice.gov.uk/news?post=ai-knowledge-hub-added</link>',
         )
-        expect(res.text).not.toContain('/news#')
+        expect(res.text).toContain(
+          '<link>https://reuselibrary.service.justice.gov.uk/news?post=artificial-intelligence-public-sector-resources-added</link>',
+        )
+        expect(res.text).toContain(
+          '<guid isPermaLink="true">https://reuselibrary.service.justice.gov.uk/news#govuk-brand-guidelines-added</guid>',
+        )
+        expect(res.text).toContain(
+          '<guid isPermaLink="true">https://reuselibrary.service.justice.gov.uk/news#ai-knowledge-hub-added</guid>',
+        )
         expect(res.text.indexOf('<title>GOV Reuse Library turns one at SD in Gov</title>')).toBeLessThan(
           res.text.indexOf('<title>GOV.UK Design System community resources and tools added</title>'),
         )
